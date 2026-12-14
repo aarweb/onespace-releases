@@ -1,7 +1,9 @@
-# OneSpace — instaladores
+# OneSpace Workspace — instaladores
 
-Aquí solo se publican los instaladores de OneSpace. Descárgalos desde
-[Releases](https://github.com/aarweb/onespace-releases/releases/latest).
+Aquí se publican los instaladores de OneSpace Workspace. Descárgalos desde
+[Releases en GitHub](https://github.com/aarweb/onespace-releases/releases/latest)
+o elige tu sistema en la [página de descargas](https://onespaceapp.net/es/descargar/).
+Más información en la [web oficial de OneSpace Workspace](https://onespaceapp.net/).
 
 | Sistema | Estado |
 |---|---|
@@ -9,8 +11,9 @@ Aquí solo se publican los instaladores de OneSpace. Descárgalos desde
 | Windows x64 | Disponible (instalador `-setup.exe`) |
 | macOS Apple Silicon | Disponible (`.dmg`) |
 
-Los instaladores aún no llevan firma de Microsoft ni de Apple; la integridad se
-garantiza con la firma OpenPGP de `SHA256SUMS`.
+Los instaladores de GitHub aún no llevan firma de Microsoft ni de Apple.
+La firma OpenPGP autentica `SHA256SUMS`, que contiene las sumas con las que
+puedes comprobar la integridad de los archivos descargados.
 
 ## Verificar la descarga
 
@@ -27,15 +30,23 @@ sha256sum -c SHA256SUMS
 
 ## Windows
 
-Ejecuta `OneSpace-*-windows-x64-setup.exe`. SmartScreen avisará de un editor
-desconocido: **Más información → Ejecutar de todas formas**.
+También puedes instalar OneSpace Workspace desde la
+[Microsoft Store](https://apps.microsoft.com/detail/9nnscc56rds8).
+
+Si has descargado el instalador de GitHub, ejecuta
+`OneSpace-*-windows-x64-setup.exe`. SmartScreen avisará de un editor desconocido:
+**Más información → Ejecutar de todas formas**.
 
 Para verificar en PowerShell: `Get-FileHash .\OneSpace-*-setup.exe` y compara con `SHA256SUMS`.
 
 ## macOS
 
-Abre el `.dmg` y arrastra OneSpace a Aplicaciones. La primera vez, **clic derecho
-→ Abrir** (Gatekeeper bloquea apps sin notarizar). Solo Apple Silicon (M1 o posterior).
+Abre el `.dmg` y arrastra OneSpace a Aplicaciones. Solo Apple Silicon (M1 o posterior).
+
+Si al intentar abrir la app macOS avisa de que no puede verificar al desarrollador,
+ve a **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente** solo si
+has verificado el archivo oficial con los pasos anteriores.
+Consulta las [instrucciones de Apple](https://support.apple.com/es-es/102445).
 
 ## Linux
 
