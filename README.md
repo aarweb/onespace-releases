@@ -1,58 +1,101 @@
-# OneSpace Workspace — instaladores
+# OneSpace Workspace
 
-Aquí se publican los instaladores de OneSpace Workspace. Descárgalos desde
-[Releases en GitHub](https://github.com/aarweb/onespace-releases/releases/latest)
-o elige tu sistema en la [página de descargas](https://onespaceapp.net/es/descargar/).
-Más información en la [web oficial de OneSpace Workspace](https://onespaceapp.net/).
+**AI coding agents, a SQL client and an API client in one free desktop app for Windows, macOS and Linux.**
 
-| Sistema | Estado |
+[Website](https://onespaceapp.net/en/) · [Download](https://onespaceapp.net/en/download/) · [Getting started](https://onespaceapp.net/en/guides/getting-started/) · [Español](README.es.md)
+
+![Codex and Claude Code side by side in OneSpace, each in its own panel, with sample conversations](images/agents.png)
+
+OneSpace runs the Codex, Claude Code and OpenCode clients installed on your computer, each in its own panel with its own conversation and working folder. Your databases, API requests, files and notes are in the same window.
+
+This repository hosts the installers and their signatures. It does not contain the source code.
+
+## Download
+
+| System | Get it |
 |---|---|
-| Linux x64 | Disponible (`.tar.gz`) |
-| Windows x64 | Disponible (instalador `-setup.exe`) |
-| macOS Apple Silicon | Disponible (`.dmg`) |
+| Windows 10 and 11, x64 | [Microsoft Store](https://apps.microsoft.com/detail/9nnscc56rds8) or the `-setup.exe` from the [latest release](https://github.com/aarweb/onespace-releases/releases/latest) |
+| Linux x64 | `.tar.gz` from the [latest release](https://github.com/aarweb/onespace-releases/releases/latest) |
+| macOS, Apple Silicon | `.dmg` from [0.1.0-beta.526](https://github.com/aarweb/onespace-releases/releases/tag/v0.1.0-beta.526), the most recent version with a Mac installer |
 
-Los instaladores de GitHub aún no llevan firma de Microsoft ni de Apple.
-La firma OpenPGP autentica `SHA256SUMS`, que contiene las sumas con las que
-puedes comprobar la integridad de los archivos descargados.
+OneSpace is in beta and new versions come out often. To use agents, install and sign in to each provider's client first. OneSpace does not include them, and usage counts against your own account.
 
-## Verificar la descarga
+## What you can do with it
 
-Cada release incluye `SHA256SUMS`, su firma `SHA256SUMS.asc` y la clave pública
-`onespace-release-signing.pub.asc` (también en este repositorio).
+- **Run coding agents in parallel.** Give each panel a task and a folder, then review the recorded changes before you commit. If two agents will edit the same repository, create a Git worktree for each one. [How it works](https://onespaceapp.net/en/parallel-coding-agents/)
+- **Use Claude Code without the terminal.** Read formatted replies, paste screenshots and pick up saved conversations. [Claude Code in OneSpace](https://onespaceapp.net/en/claude-code-gui/)
+- **Query databases.** PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle, H2, MongoDB and Neo4j.
+- **Test APIs.** HTTP, GraphQL, WebSocket and gRPC, with import for Postman collections and OpenAPI definitions.
+- **Automate tasks.** Combine queries, HTTP requests and agents in a visual workflow, and run it on demand or on a schedule. [Example: a scheduled PostgreSQL report](https://onespaceapp.net/en/scheduled-postgresql-report/)
+- **Work with files and servers.** SFTP, FTP, WebDAV and S3 transfers, plus RDP and VNC sessions.
 
-Huella de la clave: `FC50 9615 2F0B 8505 CDF7  312A 38C6 A603 3FCF 75A4`
+There is also a code editor, Markdown notes, a browser, a calendar, mail and access to password managers such as Bitwarden and 1Password.
 
-```sh
-gpg --import onespace-release-signing.pub.asc
-gpg --verify SHA256SUMS.asc SHA256SUMS
-sha256sum -c SHA256SUMS
-```
+![A OneSpace workflow that reads sales from PostgreSQL, asks an agent for a summary and waits for a manual review](images/workflows.png)
 
-## Windows
+## Privacy
 
-También puedes instalar OneSpace Workspace desde la
-[Microsoft Store](https://apps.microsoft.com/detail/9nnscc56rds8).
+API requests, database queries and messages to agents go from your computer to the destination you configured, not to OneSpace servers. Agent clients send your instructions and context to their own provider. [Security and privacy](https://onespaceapp.net/en/guides/security/)
 
-Si has descargado el instalador de GitHub, ejecuta
-`OneSpace-*-windows-x64-setup.exe`. SmartScreen avisará de un editor desconocido:
-**Más información → Ejecutar de todas formas**.
+## Performance
 
-Para verificar en PowerShell: `Get-FileHash .\OneSpace-*-setup.exe` y compara con `SHA256SUMS`.
+We publish our lab timings against DBeaver, Postman and WinSCP, with the method and the cases where OneSpace is slower. [See the measurements](https://onespaceapp.net/en/performance/)
 
-## macOS
+## Install
 
-Abre el `.dmg` y arrastra OneSpace a Aplicaciones. Solo Apple Silicon (M1 o posterior).
+### Windows
 
-Si al intentar abrir la app macOS avisa de que no puede verificar al desarrollador,
-ve a **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente** solo si
-has verificado el archivo oficial con los pasos anteriores.
-Consulta las [instrucciones de Apple](https://support.apple.com/es-es/102445).
+Run `OneSpace-*-windows-x64-setup.exe`. The GitHub installer is not signed by Microsoft yet, so SmartScreen warns about an unknown publisher. After [verifying the file](#verify-your-download), choose **More info → Run anyway**.
 
-## Linux
+### Linux
 
 ```sh
 tar -xzf OneSpace-*-linux-x64.tar.gz
 ./OneSpace-Beta/start-beta.sh
 ```
 
-Requiere entorno gráfico y las bibliotecas de Electron (GTK3, NSS, ALSA y GBM).
+You need a desktop session with GTK3, NSS, ALSA and GBM.
+
+### macOS
+
+Open the `.dmg` and drag OneSpace to Applications. It needs an M1 or later.
+
+The app is not signed by Apple yet. If macOS says it cannot verify the developer, [verify the file](#verify-your-download), then go to **System Settings → Privacy & Security → Open Anyway**. See [Apple's instructions](https://support.apple.com/en-us/102445).
+
+## Verify your download
+
+Download `SHA256SUMS`, `SHA256SUMS.asc` and `onespace-release-signing.pub.asc` from the same release as your installer, into the same folder.
+
+First check the signature:
+
+```sh
+gpg --import onespace-release-signing.pub.asc
+gpg --verify SHA256SUMS.asc SHA256SUMS
+```
+
+GPG should report a good signature from this key. It also warns that the key is not certified, which is normal for a key you have just imported.
+
+```
+FC50 9615 2F0B 8505 CDF7  312A 38C6 A603 3FCF 75A4
+```
+
+Then check the installer:
+
+```sh
+# Linux
+sha256sum --ignore-missing -c SHA256SUMS
+
+# macOS
+shasum -a 256 --ignore-missing -c SHA256SUMS
+```
+
+```powershell
+# Windows: compare the result with the line in SHA256SUMS
+Get-FileHash .\OneSpace-*-setup.exe
+```
+
+## Feedback
+
+Found a bug or missing something? [Open an issue](https://github.com/aarweb/onespace-releases/issues) with your OneSpace version and operating system.
+
+OneSpace is an independent app. It is not made or endorsed by Anthropic, OpenAI or the other companies mentioned here.
