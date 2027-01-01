@@ -16,7 +16,7 @@ This repository hosts the installers and their signatures. It does not contain t
 |---|---|
 | Windows 10 and 11, x64 | [Microsoft Store](https://apps.microsoft.com/detail/9nnscc56rds8) or the `-setup.exe` from the [latest release](https://github.com/aarweb/onespace-releases/releases/latest) |
 | Linux x64 | `.tar.gz` from the [latest release](https://github.com/aarweb/onespace-releases/releases/latest) |
-| macOS, Apple Silicon | `.dmg` from [0.1.0-beta.526](https://github.com/aarweb/onespace-releases/releases/tag/v0.1.0-beta.526), the most recent version with a Mac installer |
+| macOS, Apple Silicon | `.dmg` from the [latest release](https://github.com/aarweb/onespace-releases/releases/latest). [Allow it the first time](#macos) |
 
 OneSpace is in beta and new versions come out often. To use agents, install and sign in to each provider's client first. OneSpace does not include them, and usage counts against your own account.
 
@@ -60,7 +60,16 @@ You need a desktop session with GTK3, NSS, ALSA and GBM.
 
 Open the `.dmg` and drag OneSpace to Applications. It needs an M1 or later.
 
-The app is not signed by Apple yet. If macOS says it cannot verify the developer, [verify the file](#verify-your-download), then go to **System Settings → Privacy & Security → Open Anyway**. See [Apple's instructions](https://support.apple.com/en-us/102445).
+The app is not notarized by Apple, so macOS blocks it the first time:
+
+1. [Verify the file](#verify-your-download) and open OneSpace. macOS says it cannot verify the app.
+2. Close the alert. Do not move the app to the Trash.
+3. Go to **System Settings → Privacy & Security**, scroll down to **Security** and click **Open Anyway**.
+4. Confirm. macOS may ask again when you install a new version.
+
+See [Apple's instructions](https://support.apple.com/en-us/102445).
+
+If macOS says OneSpace is damaged, you have version 0.1.0-beta.526 or earlier. Download the [latest release](https://github.com/aarweb/onespace-releases/releases/latest).
 
 ## Verify your download
 

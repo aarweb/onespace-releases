@@ -11,7 +11,7 @@ Más información en la [web oficial de OneSpace Workspace](https://onespaceapp.
 |---|---|
 | Linux x64 | Disponible (`.tar.gz`) |
 | Windows x64 | Disponible (instalador `-setup.exe`) |
-| macOS Apple Silicon | Disponible hasta la [0.1.0-beta.526](https://github.com/aarweb/onespace-releases/releases/tag/v0.1.0-beta.526) (`.dmg`) |
+| macOS Apple Silicon | Disponible (`.dmg`) |
 
 Los instaladores de GitHub aún no llevan firma de Microsoft ni de Apple.
 La firma OpenPGP autentica `SHA256SUMS`, que contiene las sumas con las que
@@ -48,10 +48,17 @@ Para verificar en PowerShell: `Get-FileHash .\OneSpace-*-setup.exe` y compara co
 
 Abre el `.dmg` y arrastra OneSpace a Aplicaciones. Solo Apple Silicon (M1 o posterior).
 
-Si al intentar abrir la app macOS avisa de que no puede verificar al desarrollador,
-ve a **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente** solo si
-has verificado el archivo oficial con los pasos anteriores.
+La app no está notarizada por Apple, así que macOS la bloquea la primera vez:
+
+1. [Verifica el archivo](#verificar-la-descarga) y abre OneSpace. macOS avisará de que no puede verificar la app.
+2. Cierra el aviso. No muevas la app a la papelera.
+3. Ve a **Ajustes del Sistema → Privacidad y seguridad**, baja hasta **Seguridad** y pulsa **Abrir igualmente**.
+4. Confirma. macOS puede volver a pedírtelo al instalar una versión nueva.
+
 Consulta las [instrucciones de Apple](https://support.apple.com/es-es/102445).
+
+Si macOS dice que OneSpace está dañada, tienes la 0.1.0-beta.526 o una anterior.
+Descarga la [última versión](https://github.com/aarweb/onespace-releases/releases/latest).
 
 ## Linux
 
